@@ -37,8 +37,7 @@
       const excludedFeatures=new Set(['ashmore and cartier is','kosovo','somaliland','n cyprus','indian ocean ter','siachen glacier']);
       countries=countries.filter(c=>!excluded.has(c.id)&&!excludedFeatures.has(normalize(c.name)));
       countries.forEach(register);
-      document.querySelectorAll('.progress-numbers').forEach(el=>el.innerHTML=`<b id="score">0</b><span> / ${countries.length}</span>`);
-      $('countryCountStart').textContent=`${countries.length} COUNTRIES`;$('progressTotal').textContent=` / ${countries.length}`;$('resultsTotal').textContent=` / ${countries.length}`;
+      $('score').textContent='0';$('countryCountStart').textContent=`${countries.length} COUNTRIES`;$('progressTotal').textContent=` / ${countries.length}`;$('resultsTotal').textContent=` / ${countries.length}`;
       drawGlobe();
     }catch(err){console.error(err);$('inputHint').textContent='The atlas could not load. Check your connection and reload.';$('startBtn').disabled=true;$('startBtn').style.opacity='.5';}
   }
