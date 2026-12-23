@@ -27,7 +27,7 @@
   function resolve(raw){const key=normalize(raw);if(!key)return {status:'empty'};const exact=aliasNorm.get(key);if(exact?.size===1)return {status:'match',country:[...exact.values()][0],exact:true};if(exact?.size>1)return {status:'ambiguous'};const candidates=new Map(),limit=key.length<7?1:2;for(const [form,owners] of aliasNorm){if(Math.abs(form.length-key.length)>limit)continue;const d=editDistance(form,key);if(d<=limit)for(const country of owners.values()){const old=candidates.get(country.id);if(!old||d<old.d)candidates.set(country.id,{country,d});}}if(!candidates.size)return {status:'unknown'};const ordered=[...candidates.values()].sort((a,b)=>a.d-b.d);if(ordered.length>1&&ordered[1].d<=ordered[0].d+1)return {status:'ambiguous'};return {status:'match',country:ordered[0].country,exact:false};}
   async function loadMap(){
     try{
-      const base='https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m';
+      const base='./countries-50m';
       const topoRes=await fetch(base+'.json');if(!topoRes.ok)throw new Error('Atlas data unavailable');
       const topo=await topoRes.json();
       const features=topojson.feature(topo,topo.objects.countries).features;
