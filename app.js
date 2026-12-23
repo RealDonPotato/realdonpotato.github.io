@@ -8,7 +8,8 @@
     'brunei':['brunei darussalam'], 'vietnam':['viet nam'], 'czechia':['czech republic'], 'ivory coast':['cote divoire','cote d ivoire'],
     'cape verde':['cabo verde'], 'eswatini':['swaziland'], 'north macedonia':['macedonia'], 'turkey':['turkiye'], 'the netherlands':['holland','netherlands'],
     'bahamas':['the bahamas'], 'gambia':['the gambia'], 'uae':['united arab emirates'], 'micronesia':['federated states of micronesia'],
-    'vatican city':['holy see','vatican'], 'congo':['republic of the congo','republic of congo'], 'democratic republic of the congo':['dr congo','drc','congo kinshasa'],
+    'vatican':['vatican city','holy see'], 'congo':['republic of the congo','republic of congo'], 'dem rep congo':['democratic republic of the congo','dr congo','drc','congo kinshasa'],
+    'central african rep':['central african republic'], 'dominican rep':['dominican republic'], 'cote d ivoire':['ivory coast','cote divoire'], 'marshall is':['marshall islands'],
     'east timor':['timor leste'], 'myanmar':['burma'], 'egypt':['arab republic of egypt'], 'palestine':['state of palestine'],
     'switzerland':['swiss confederation'], 'antarctica':[]
   }));
@@ -26,11 +27,10 @@
   async function loadMap(){
     try{
       const base='https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m';
-      const [topoRes,namesRes]=await Promise.all([fetch(base+'.json'),fetch(base+'.tsv')]);if(!topoRes.ok||!namesRes.ok)throw new Error('Atlas data unavailable');
-      const topo=await topoRes.json(), rows=(await namesRes.text()).trim().split(/\r?\n/).slice(1).map(l=>l.split('\t'));
-      const nameMap=new Map(rows.map(([id,name])=>[String(id).padStart(3,'0'),name]));
+      const topoRes=await fetch(base+'.json');if(!topoRes.ok)throw new Error('Atlas data unavailable');
+      const topo=await topoRes.json();
       const features=topojson.feature(topo,topo.objects.countries).features;
-      countries=features.map(f=>{let id=String(f.id).padStart(3,'0'),name=nameMap.get(id);if(!name)return null;return {id,name,feature:f};}).filter(Boolean);
+      countries=features.map(f=>{const id=String(f.id).padStart(3,'0'),name=f.properties?.name;if(!name)return null;return {id,name,feature:f};}).filter(Boolean);
       // The reference answer set is the 193 UN members plus Palestine and Vatican City.
       const excluded=new Set(['010','016','074','086','158','162','166','175','239','260','316','344','383','446','474','500','530','531','534','535','540','570','574','580','581','612','630','638','652','654','660','663','666','744','772','796','850','876']);
       countries=countries.filter(c=>!excluded.has(c.id));
