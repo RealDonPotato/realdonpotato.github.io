@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f5f0" />
+  <title>Atlas — Guess the countries</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><a class="brand" href="#" aria-label="Atlas home"><span class="brand-icon">A</span><span>atlas<span class="brand-period">.</span></span></a><div class="top-note"><span class="live-dot"></span> YOUR DAILY DOSE OF GEOGRAPHY</div><button class="icon-btn" id="soundToggle" aria-label="Toggle sound" title="Sound on">♫</button></header>
+    <section class="start-view" id="startView">
+      <div class="hero-copy"><div class="eyebrow"><span>01</span> THE WORLD IS YOURS</div><h1>How well do<br>you know <em>Earth?</em></h1><p>Find every country on the globe. One guess at a time.</p><div class="mode-label">CHOOSE YOUR PACE</div>
+        <div class="mode-grid"><button class="mode-card selected" data-mode="timed"><span class="mode-icon">◷</span><span class="mode-title">Against the clock</span><span class="mode-desc">Name as many as you can in 3 minutes.</span><span class="mode-check">✓</span></button><button class="mode-card" data-mode="practice"><span class="mode-icon">◎</span><span class="mode-title">Practice</span><span class="mode-desc">Take your time. The world can wait.</span><span class="mode-check">✓</span></button></div>
+        <button class="primary-btn" id="startBtn">Start exploring <span>↗</span></button><div class="start-foot"><span>195 COUNTRIES</span><span class="foot-line"></span><span>ONE GLOBE</span></div>
+      </div>
+      <div class="hero-art"><div class="art-tag"><span class="tag-star">✳</span> A LITTLE PERSPECTIVE</div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-globe" id="heroGlobe"><div class="globe-shine"></div><div class="art-land land-one"></div><div class="art-land land-two"></div><div class="art-land land-three"></div><div class="art-land land-four"></div><div class="art-grid"></div></div><div class="art-caption"><span>THE BLUE MARBLE</span><span>20° N · 0° E</span></div><div class="art-sticker">LOOK<br>CLOSER <span>↗</span></div></div>
+    </section>
+    <section class="game-view hidden" id="gameView">
+      <div class="game-heading"><div><div class="eyebrow"><span id="roundEyebrow">ROUND 01</span> <span class="heading-dash">/</span> <span id="modeLabel">TIMED CHALLENGE</span></div><h2>Find your <em>way.</em></h2></div><div class="game-actions"><button class="text-btn" id="pauseBtn">Ⅱ <span>Pause</span></button><button class="text-btn" id="endBtn">Finish <span>↗</span></button></div></div>
+      <div class="play-layout"><div class="globe-stage"><div class="globe-hud"><span><i class="live-dot"></i> LIVE ATLAS</span><span id="viewLabel">WORLD VIEW · 1:1</span></div><svg id="globe" viewBox="0 0 760 620" role="img" aria-label="Interactive globe showing countries you have found"></svg><div class="globe-bottom"><span>DRAG TO ROTATE</span><span class="north-mark">N ↑</span><span>✳ &nbsp; ATLAS, EARTH</span></div><div class="focus-toast" id="focusToast"></div></div>
+        <aside class="play-panel"><div class="progress-row"><span class="section-label">YOUR DISCOVERIES</span><span class="progress-numbers"><b id="score">0</b><span> / 195</span></span></div><div class="progress-track"><div id="progressFill"></div></div><div class="stats-row"><div><span class="section-label">FOUND</span><b id="foundStat">0</b></div><div class="stat-divider"></div><div id="timerBlock"><span class="section-label">TIME LEFT</span><b class="timer" id="timer">03:00</b></div><div id="practiceStat" class="hidden"><span class="section-label">MODE</span><b class="practice-word">Practice</b></div></div>
+        <label class="answer-label" for="guessInput">NAME A COUNTRY <span>↵</span></label><div class="input-wrap"><span class="input-globe">◎</span><input id="guessInput" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Type a country..." /><kbd>ENTER</kbd></div><div class="input-hint" id="inputHint">Type a name and press enter <span>·</span> aliases welcome</div><div class="recent-block"><div class="recent-header"><span class="section-label">RECENT FINDS</span><button class="subtle-btn" id="clearRecent">CLEAR</button></div><div id="recentList" class="recent-list"><span class="empty-recent">Your discoveries will appear here.</span></div></div><div class="panel-tip"><span>✳</span><p>Stuck? Try a common name or abbreviation. <b>USA</b> works just fine.</p></div></aside></div>
+    </section>
+    <section class="results-view hidden" id="resultsView"><div class="results-inner"><div class="eyebrow"><span>ROUND COMPLETE</span> <span class="heading-dash">/</span> <span id="resultMode">TIMED CHALLENGE</span></div><h2>The world, <em>rediscovered.</em></h2><p class="result-sub" id="resultMessage">A lovely trip around the globe.</p><div class="result-score-card"><div><span class="section-label">COUNTRIES FOUND</span><div class="big-score"><b id="finalScore">0</b><span> / 195</span></div></div><div class="result-divider"></div><div><span class="section-label">YOUR WORLD COVERAGE</span><div class="coverage-wrap"><div class="coverage-track"><span id="coverageFill"></span></div><b id="coveragePercent">0%</b></div></div><div class="result-stamp">✳<span>ATLAS<br>EXPLORER</span></div></div><div class="missed-section"><div class="missed-head"><div><span class="section-label">STILL OUT THERE</span><h3>Countries to discover <span id="missedCount">195</span></h3></div><button class="subtle-btn" id="showMissed">SHOW ALL ↓</button></div><div class="missed-list" id="missedList"></div></div><div class="result-actions"><button class="primary-btn" id="retryBtn">Play again <span>↗</span></button><button class="secondary-btn" id="practiceMissedBtn">Practice missed countries <span>◎</span></button></div></div></section>
+    <footer class="footer"><span>© ATLAS STUDIOS</span><span>MADE FOR THE CURIOUS <span class="footer-star">✳</span></span><span>EARTH IS A BIG PLACE.</span></footer>
+  </main><div class="pause-overlay hidden" id="pauseOverlay"><div class="pause-card"><span class="pause-mark">Ⅱ</span><span class="section-label">TAKE A BREATHER</span><h2>Paused<span>.</span></h2><p>Your globe will be right here.</p><button class="primary-btn" id="resumeBtn">Back to exploring <span>↗</span></button></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script><script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script><script src="./app.js"></script>
+</body>
+</html>
+
